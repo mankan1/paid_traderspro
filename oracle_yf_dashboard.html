@@ -592,6 +592,14 @@ body.wl-open .bt-bar{left:220px;right:0;width:auto}
 <nav>
   <div class="nav-logo">0DTE ORACLE</div>
   <div class="nav-sub">MULTI-ENGINE · REAL-TIME · ML · SIGNALS</div>
+  <a href="https://winstockoptions.com" target="_blank" rel="noopener"
+     title="TraderValue — Stock signals, options strategies, EdgeOS scanner"
+     style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--acid);
+            text-decoration:none;border:1px solid rgba(0,255,65,.3);padding:3px 8px;border-radius:2px;
+            white-space:nowrap;flex-shrink:0;opacity:.7;transition:opacity .15s"
+     onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.7">
+    TRADERVALUE ↗
+  </a>
   <div class="nav-controls">
     <div class="nctrl">
       <span class="nlabel">Symbol</span>
@@ -7613,7 +7621,31 @@ setInterval(() => {
   <span style="color:var(--border2)">·</span>
   <span>0DTE Oracle · traderspro.pro</span>
   <span style="color:var(--border2)">·</span>
+  <a id="tvStockLink" href="https://winstockoptions.com/stocks/SPY"
+     target="_blank" rel="noopener"
+     style="color:var(--acid);text-decoration:none;letter-spacing:.5px">
+    EdgeOS signals ↗
+  </a>
+  <span style="color:var(--border2)">·</span>
+  <a href="https://winstockoptions.com/options-strategy/covered-call"
+     target="_blank" rel="noopener"
+     style="color:var(--acid);text-decoration:none;letter-spacing:.5px">
+    Options strategies ↗
+  </a>
+  <span style="color:var(--border2)">·</span>
   <span style="color:var(--t3)">Not financial advice. For educational purposes only.</span>
 </div>
+<script>
+(function(){
+  function updateTvLink(){
+    var sym=(document.getElementById('sym')||{}).value||'SPY';
+    var el=document.getElementById('tvStockLink');
+    if(el) el.href='https://winstockoptions.com/stocks/'+sym.toUpperCase().trim();
+  }
+  var inp=document.getElementById('sym');
+  if(inp){inp.addEventListener('change',updateTvLink);inp.addEventListener('blur',updateTvLink);}
+  setTimeout(updateTvLink,500);
+})();
+</script>
 </body>
 </html>
