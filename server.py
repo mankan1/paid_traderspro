@@ -180,6 +180,65 @@ def auth_session(req: Request):
 def require_api_auth(req: Request):
     if not auth_session(req): raise HTTPException(401, "Not authenticated")
 
+# ── SEO ───────────────────────────────────────────────────────────────
+@app.get("/robots.txt", response_class=HTMLResponse)
+async def robots():
+    return HTMLResponse(content="""User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Grok
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Brave
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://traderspro.pro/sitemap.xml
+""", media_type="text/plain")
+
 # ── Google OAuth ──────────────────────────────────────────────────────
 @app.get("/debug/login")
 async def debug_login(req: Request):
